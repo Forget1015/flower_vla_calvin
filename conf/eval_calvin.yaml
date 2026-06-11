@@ -1,0 +1,30 @@
+defaults:
+  - annotations: new_playtable_validation
+  - callbacks/rollout_lh/tasks@tasks: new_playtable_tasks
+
+eval_cfg_overwrite:
+  use_extracted_rel_actions: false
+  datamodule:
+    datasets:
+      lang_dataset:
+        lang_folder: lang_annotations
+  model:
+    num_sampling_steps: ${num_sampling_steps}
+
+train_folder: ${oc.env:flower_calvin_ROOT}/checkpoint/ABC_D
+checkpoint: ${oc.env:flower_calvin_ROOT}/checkpoint/ABC_D/model.safetensors
+device: 0
+
+
+log_dir: ${oc.env:flower_calvin_ROOT}/eval_logs/
+dataset_path: /home/huangyixuan/yejinxuan/ce-ais/data/task_ABC_D
+num_videos: 0
+debug: False
+
+log_wandb: False
+wandb_entity: bennoq
+
+num_sequences: 1000
+ep_len: 360
+num_sampling_steps: 4
+multistep: 10
